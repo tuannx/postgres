@@ -1,0 +1,29 @@
+name: GitHub Atlas Architecture Observatory
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: atlas-observatory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  observatory:
+    uses: arcade-red-team/.github/.github/workflows/atlas-observatory-reusable.yml@main
+    with:
+      upstream-repo: "postgres/postgres"
+      source-path: "src/backend"
+      language: "c"
+      rulite-lang: "c"
+      language-label: "C"
+      exclude-dirs: "contrib,test"
